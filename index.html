@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Apps</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column; /* Stack header and app sections */
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding-top: 40px; /* Add padding at the top for the header */
+        }
+        .header-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px; /* Space between header and app sections */
+            text-align: center;
+            width: 80%; /* Make header container take up significant width */
+            max-width: 800px; /* Max width for the header */
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .header-container p {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        #apps-container {
+            display: grid; /* Use CSS Grid for tiling */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive columns */
+            gap: 30px; /* Space between app cards */
+            padding: 0 20px; /* Add padding on the sides */
+            width: 80%; /* Make the grid container take up significant width */
+            max-width: 1200px; /* Max width for the grid */
+        }
+        .app-section {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column; /* Stack elements within an app card */
+            align-items: center; /* Center content within the card */
+            text-align: center; /* Center text */
+        }
+        .app-section h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .app-section p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.5;
+            font-size: 0.95em;
+        }
+        .download-buttons-grid {
+            display: flex;
+            flex-wrap: wrap; /* Allow buttons to wrap */
+            justify-content: center; /* Center buttons */
+            gap: 15px; /* Space between buttons */
+            margin-top: 10px; /* Space above buttons */
+            width: 100%; /* Make this container use available width */
+        }
+        .download-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+            min-width: 180px; /* Minimum width for buttons */
+            box-sizing: border-box; /* Include padding and border in the element's total width and height */
+        }
+        .download-button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <h1>Hi/h1>
+        <p>Hehe have fun.</p>
+    </div>
+
+    <div id="apps-container">
+    </div>
+
+    <script>
+        const appsData = [
+            {
+                appName: "Unblocker App",
+                description: "Uhh use this if you want.",
+                downloads: [
+                    { platform: "macOS", fileName: "Unblocker.zip", url: "Unblocker.zip" }
+                ]
+            },
+    
+        ];
+
+        /**
+         * Creates a single download button element.
+         * @param {object} download - Download details { platform, fileName, url }.
+         * @returns {HTMLAnchorElement} The created download button element.
+         */
+        function createDownloadButton(download) {
+            const button = document.createElement('a');
+            button.href = download.url;
+            button.download = download.fileName; // Suggests the filename to the user
+            button.className = 'download-button'; // Apply styling
+            button.textContent = `Download for ${download.platform}`;
+            return button;
+        }
+
+        /**
+         * Renders a single app section with its title, description, and download buttons.
+         * @param {object} appData - Data for one app { appName, description, downloads }.
+         * @returns {HTMLElement} The created app section element.
+         */
+        function renderAppSection(appData) {
+            const appSection = document.createElement('div');
+            appSection.className = 'app-section';
+
+            const title = document.createElement('h2');
+            title.textContent = appData.appName;
+            appSection.appendChild(title);
+
+            const description = document.createElement('p');
+            description.textContent = appData.description;
+            appSection.appendChild(description);
+
+            const downloadButtonsContainer = document.createElement('div');
+            downloadButtonsContainer.className = 'download-buttons-grid';
+
+            appData.downloads.forEach(download => {
+                const button = createDownloadButton(download);
+                downloadButtonsContainer.appendChild(button);
+            });
+
+            appSection.appendChild(downloadButtonsContainer);
+            return appSection;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const appsContainer = document.getElementById('apps-container');
+            if (!appsContainer) return;
+
+            appsData.forEach(app => {
+                const appElement = renderAppSection(app);
+                appsContainer.appendChild(appElement);
+            });
+        });
+    </script>
+</body>
+</html>
